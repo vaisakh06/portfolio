@@ -1,0 +1,3 @@
+# Cloudflare Pages SPA fallback (NOT a public/404.html).
+# Real static assets are served first; client router renders incl. 404.
+/* /index.html 200

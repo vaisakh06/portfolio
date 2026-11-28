@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D0C0A" />
+
+    <!-- Branding: SVG + ICO + apple-touch; no placeholder. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- SEO (Phase 4B): static homepage for non-JS crawlers. -->
+    <title>Vaisakh TG — Software Developer &amp; Portfolio</title>
+    <meta
+      name="description"
+      content="Software developer and MCA student passionate about building useful applications, solving problems and exploring new technologies. Explore my projects, skills and experience."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph (absolute canonical/image when VITE_SITE_URL configured; no invented domain). -->
+    <meta property="og:title" content="Vaisakh TG — Software Developer &amp; Portfolio" />
+    <meta
+      property="og:description"
+      content="Software developer and MCA student passionate about building useful applications, solving problems and exploring new technologies. Explore my projects, skills and experience."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vaisakh TG" />
+    <meta property="og:image" content="/images/social/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vaisakh TG — Building ideas into digital experiences" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vaisakh TG — Software Developer &amp; Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Software developer and MCA student passionate about building useful applications, solving problems and exploring new technologies. Explore my projects, skills and experience."
+    />
+    <meta name="twitter:image" content="/images/social/og-image.png" />
+    <meta name="twitter:image:alt" content="Vaisakh TG — Building ideas into digital experiences" />
+
+    <!-- Structured data: Person + WebSite (verified info only). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#person",
+            "name": "Vaisakh TG",
+            "jobTitle": "Software Developer",
+            "description": "Software developer and MCA student.",
+            "sameAs": [
+              "https://github.com/vaisakh06",
+              "https://www.linkedin.com/in/vaisakhtg"
+            ],
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "Union Christian College, Aluva"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Vaisakh TG"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- preload critical Big Shoulders Display (latin WOFF2) to avoid font-swap CLS on hero -->
+    <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Sakuga VFX (unmodified vendor); plain script, NOT type="module". -->
+    <script src="/vendor/sakuga/button.js"></script>
+    <script src="/vendor/sakuga/progress.js"></script>
+    <script src="/vendor/sakuga/toast.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
