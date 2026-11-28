@@ -17,8 +17,6 @@ import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
  */
 const FAIL_OPEN_MS = 3000;
 const FADE_MS = 380;
-const HERO_PORTRAIT = "/images/profile/hero-portrait.webp";
-
 
 function prefersReducedMotionNow(): boolean {
   try {
@@ -26,23 +24,6 @@ function prefersReducedMotionNow(): boolean {
   } catch {
     return false;
   }
-}
-
-function isHomePath(): boolean {
-  return window.location.pathname === "/" || window.location.pathname === "";
-}
-
-function loadImageSettled(src: string): Promise<void> {
-  return new Promise((resolve) => {
-    try {
-      const img = new Image();
-      img.onload = () => resolve();
-      img.onerror = () => resolve(); // failed image load: graceful, fail-open
-      img.src = src;
-    } catch {
-      resolve();
-    }
-  });
 }
 
 async function waitFontsSettled(): Promise<void> {
@@ -128,14 +109,6 @@ export function InitialLoader() {
 
     // ---- Genuine readiness, real progress (no random, no artificial min) ----
     const tasks: Array<Promise<void>> = [waitFontsSettled()];
-    const onHome = isHomePath();
-    if (onHome) {
-      // track the ACTUAL responsive `<picture>` selection; avoid duplicate download
-      const heroImg = document.querySelector("img.hero-portrait") as HTMLImageElement | null;
-      const actual = heroImg?.currentSrc || HERO_PORTRAIT;
-      // if hero already loaded, no extra request; else load the ACTUAL selected variant
-      tasks.push(heroImg?.complete && heroImg.naturalWidth > 0 ? Promise.resolve() : loadImageSettled(actual));
-    }
 
     // Vendor must be present for `set()`; if missing, treat as ready (fail-open).
     const sakugaGate: Promise<void> = sakugaReady

@@ -30,7 +30,7 @@ export function HomePage() {
             <span>Software Developer</span>
           </div>
 
-          <div className="grid flex-1 grid-cols-1 py-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+          <div className="flex-1 py-10">
             <div className="flex flex-col justify-center">
               <p className="font-serif text-2xl italic leading-tight text-paper-ink/80 sm:text-3xl">
                 Hello, I'm Vaisakh.
@@ -38,7 +38,7 @@ export function HomePage() {
 
               <h1
                 id="home-hero-title"
-                className="mt-5 font-display text-[clamp(3rem,12vw,12rem)] font-bold uppercase leading-[0.82] tracking-[-0.035em]"
+                className="mt-5 font-display text-[clamp(3rem,14vw,14rem)] font-bold uppercase leading-[0.82] tracking-[-0.035em]"
               >
                 BUILDING IDEAS
                 <br />
@@ -51,24 +51,6 @@ export function HomePage() {
                 <span>Scroll to explore</span>
                 <span aria-hidden="true">&darr;</span>
               </div>
-            </div>
-
-            <div className="flex items-end justify-center lg:self-end">
-              <picture>
-                <source
-                  type="image/webp"
-                  srcSet="/images/profile/hero-portrait-480.webp 480w, /images/profile/hero-portrait-640.webp 640w, /images/profile/hero-portrait-768.webp 768w, /images/profile/hero-portrait-1024.webp 1024w, /images/profile/hero-portrait.webp 1199w"
-                  sizes="(max-width: 1023px) 90vw, 480px"
-                />
-                <img
-                  src="/images/profile/hero-portrait.png"
-                  alt="Portrait of Vaisakh, software developer"
-                  width={1199}
-                  height={1312}
-                  fetchPriority="high"
-                  className="hero-portrait block h-auto w-full max-w-[30rem]"
-                />
-              </picture>
             </div>
           </div>
 

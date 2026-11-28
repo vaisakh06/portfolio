@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @theme {
   --color-ink: #f5f0e6;
@@ -86,11 +87,6 @@
 }
 
 @layer components {
-  .hero-portrait {
-    -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
-  }
-
   .scroll-story {
     --scene-bg: var(--color-scene-hello);
     --scene-text: var(--color-paper-ink);
@@ -578,7 +574,7 @@
   }
 
   /* No horizontal overflow. */
-  html { overflow-x: clip; }
+  html { overflow-x: clip; scrollbar-gutter: stable; }
 
   /* Reduced motion: instant, no fade/movement. */
   @media (prefers-reduced-motion: reduce) {
