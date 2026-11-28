@@ -1,3 +1,4 @@
+import { webpSrcSet } from "../../lib/imageSrcset";
 import type { Project } from "../../content/projects";
 import { getProjectImageDisclosure } from "../../lib/projects";
 
@@ -38,7 +39,7 @@ export function ProjectFigure({
         className={`overflow-hidden rounded-[1.25rem] border border-paper-ink/12 bg-paper-ink/5 ${frameClassName}`}
       >
         <picture>
-          <source type="image/webp" srcSet={src.replace(/\.png$/i, ".webp").replace(/ /g, "%20")} />
+          <source type="image/webp" srcSet={webpSrcSet(src)} sizes={sizes ?? "(max-width: 767px) 90vw, 640px"} />
           <img
             src={src}
             alt={alt}

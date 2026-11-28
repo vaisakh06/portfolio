@@ -73,6 +73,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- preload critical Big Shoulders Display (latin WOFF2) to avoid font-swap CLS on hero -->
+    <link rel="preload" as="image" imagesrcset="/images/profile/hero-portrait-480.webp 480w, /images/profile/hero-portrait-640.webp 640w, /images/profile/hero-portrait-768.webp 768w, /images/profile/hero-portrait-1024.webp 1024w, /images/profile/hero-portrait.webp 1199w" imagesizes="(max-width: 1023px) 90vw, 480px" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/bigshouldersdisplay/v24/fC1_PZJEZG-e9gHhdI4-NBbfd2ys3SjJCx1czNDu.woff2" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@100..800&display=swap"
@@ -82,11 +83,13 @@
   <body>
     <div id="root"></div>
     <!-- Sakuga VFX (unmodified vendor); plain script, NOT type="module". -->
-    <script src="/vendor/sakuga/button.js"></script>
-    <script src="/vendor/sakuga/progress.js"></script>
-    <script src="/vendor/sakuga/toast.js"></script>
+    <script defer src="/vendor/sakuga/button.js"></script>
+    <script defer src="/vendor/sakuga/progress.js"></script>
+    <script defer src="/vendor/sakuga/toast.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+
+
 
 

@@ -55,7 +55,11 @@ export function HomePage() {
 
             <div className="flex items-end justify-center lg:self-end">
               <picture>
-                <source type="image/webp" srcSet="/images/profile/hero-portrait.webp" />
+                <source
+                  type="image/webp"
+                  srcSet="/images/profile/hero-portrait-480.webp 480w, /images/profile/hero-portrait-640.webp 640w, /images/profile/hero-portrait-768.webp 768w, /images/profile/hero-portrait-1024.webp 1024w, /images/profile/hero-portrait.webp 1199w"
+                  sizes="(max-width: 1023px) 90vw, 480px"
+                />
                 <img
                   src="/images/profile/hero-portrait.png"
                   alt="Portrait of Vaisakh, software developer"

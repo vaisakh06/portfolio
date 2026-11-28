@@ -60,6 +60,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           className="lg:pt-1"
           frameClassName="aspect-[3/2]"
           imageClassName="object-contain"
+          sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 600px"
         />
       ) : (
         <div
@@ -74,3 +75,4 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     </article>
   );
 }
+

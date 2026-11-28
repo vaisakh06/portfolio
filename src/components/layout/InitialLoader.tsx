@@ -50,11 +50,7 @@ async function waitFontsSettled(): Promise<void> {
     if (typeof document !== "undefined" && document.fonts) {
       // Required fonts + overall readiness; never reject.
       await Promise.allSettled([
-        document.fonts.ready,
         document.fonts.load('1em "Big Shoulders Display"'),
-        document.fonts.load('1em "JetBrains Mono"'),
-        document.fonts.load('1em "Bodoni Moda"'),
-        document.fonts.load('1em "Instrument Sans"'),
       ]);
     }
   } catch {
@@ -133,7 +129,13 @@ export function InitialLoader() {
     // ---- Genuine readiness, real progress (no random, no artificial min) ----
     const tasks: Array<Promise<void>> = [waitFontsSettled()];
     const onHome = isHomePath();
-    if (onHome) tasks.push(loadImageSettled(HERO_PORTRAIT));
+    if (onHome) {
+      // track the ACTUAL responsive `<picture>` selection; avoid duplicate download
+      const heroImg = document.querySelector("img.hero-portrait") as HTMLImageElement | null;
+      const actual = heroImg?.currentSrc || HERO_PORTRAIT;
+      // if hero already loaded, no extra request; else load the ACTUAL selected variant
+      tasks.push(heroImg?.complete && heroImg.naturalWidth > 0 ? Promise.resolve() : loadImageSettled(actual));
+    }
 
     // Vendor must be present for `set()`; if missing, treat as ready (fail-open).
     const sakugaGate: Promise<void> = sakugaReady

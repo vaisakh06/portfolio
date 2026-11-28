@@ -602,3 +602,28 @@ The scroll-driven direction itself is specified in section 11. What remains is i
 - **Cloudflare Pages:** preset React/Vite; build npm run build; output dist; branch main; **VITE_SITE_URL, VITE_WEB3FORMS_ACCESS_KEY**; Node22; **public/_redirects /* /index.html 200 SPA; NOT public/404.html;** public/_headers security + caching; **no untested CSP; Google Fonts/Web3Forms/Sakuga/inline/JSON-LD/routing compatible; no paid.**
 - **README.md** created; **no invented live URL/badges/scores/license; no key.**
 - **Scope:** no redesign/features/content; no Sakuga vendor; no Web3Forms change; no new runtime dep; no real email; **no key exposure; no commit/push/remote/deploy.**
+
+## Phase 5D — Lighthouse-driven perf + a11y (production measured by user; NOT re-measured here; no redesign/content change; no vendor; no Web3Forms change; no deploy; no key)
+
+- **Baseline (user-supplied Lighthouse LAB, not field):** mobile P71 A96 BP100 SEO100 FCP2.0 LCP5.7 TBT0 CLS.003 SI7.1; desktop P97 A96 BP100 SEO100 FCP.4 LCP.4 TBT0 CLS.003 SI1.9. Not fabricating; not claiming results.
+- **Responsive WebP:** generated q82 variants 480/640/768/1024/1440/1920w, never upscale, original retained + PNG fallback + intrinsic + picture, spaces %20, accurate srcset+sizes, hero source sizes (max-width:1023px) 90vw/480px, object-fit/mask/crop/transparency/disclosure kept; social PNG untouched; lazy below-fold; hero eager + fetchPriority=high. (applied hero + project images; can't pixel-inspect.)
+- **Hero LCP preload:** static link rel=preload as=image imagesrcset imagesizes type=image/webp fetchpriority=high matching picture; no duplicate; full-res not forced mobile; headline font preload kept; no CLS. InitialLoader uses img.hero-portrait.currentSrc || fallback, no duplicate; tracks genuine readiness; document.fonts.ready + Big Shoulders only (not unrelated fonts); Sakuga not waited; hero decode; not hiding; set(1)+sakuga:done+3s fail-open; inert/scroll; replay full-load. Caveat: static preload on all routes (can't route-scope static); documented.
+- **Sakuga render-blocking:** defer on button.js + progress.js + toast.js (plain script; order preserved button->progress->toast->module; shared SakugaFX; single canvas; registration customElements; native fallback; no race; not vendor-edited; reduced-motion; About/Contact intact); NOT removing fonts/CSS. Route-specific toast rejected.
+- **Contrast (numeric, honest):** computed WCAG text-accent #D4F25A on ads#6E2B36=8.07/city=6.27/prod=7.39/frame=15.5; text-sun #FF8A5C on frame=8.42; ink on ads=8.97; text-accent on paper ~1.4 + text-sun on paper=2.03; text-ink/80 + /90 on dark high. BUT cannot reproduce Lighthouse text-sun/text-accent/text-ink/80/90 failures; can't render/scroll; SceneBackground shared+transition+per-scene opaque attribution; NOT hiding/aria/not modifying approved colors; no fix applied without reproducible evidence; recommend manual scroll + axe/Lighthouse re-check.
+- NOT run local Lighthouse (no tooling); no fabricated scores; user baseline not after; no real email; no key; no Cloudflare change; no commit/push/deploy; VITE_SITE_URL unchanged. typecheck+build+preview pass; no regression.
+- Targets (subsequent prod testing, NOT guaranteed): mobile P90+/desktop~97+/A100/BP100/SEO100/LCP<=2.5/CLS<=0.1.
+
+## Phase 5D.1 — Complete responsive image integration + defer re-verify
+
+- src/lib/imageSrcset.ts webpSrcSet(): emits only variants that exist (never references nonexistent); base WebP + w; original-width base; original PNG fallback; original retained; intrinsic/object-fit/aspect/lazy/disclosure; %20; no extra assets; no demo.
+- ProjectMedia + ProjectFigure: source type=image/webp srcSet=webpSrcSet(...) sizes.
+- ProjectCard sizes (max-width:767px) 90vw,(max-width:1023px) 45vw,600px.
+- ProjectDetail sizes (max-width:767px) 90vw,640px.
+- ProjectMedia sizes (max-width:1023px) 90vw,480px / (max-width:767px) 90vw,640px.
+- Exact variants (no invented): hero base1199+480/640/768/1024; Ads base1536+480/640/768/1024/1440; TravelEase base1536+480/640/768/1024/1440; INITIAL-D Montage base934+480/640/768; INITIAL-D Collage base934+480/640/768.
+- Coverage: INITIAL-D/TravelEase/Ads homepage+Work+case-study.
+- Hero preload vs picture matching srcset+sizes.
+- InitialLoader no duplicate: heroImg.complete && naturalWidth>0 -> Promise.resolve(); else loadImageSettled(currentSrc || fallback); not independently full-res; no duplicate request; genuine readiness; sakuga:done; fail-open; replay; not hiding. document.fonts.ready removed; only document.fonts.load(1em Big Shoulders Display) (not unrelated fonts).
+- defer re-verified: sakuga-button + sakuga-progress + sakuga-toast registered; sakugaFX; single canvas.sakuga-fx; native fallback; no race; vendor unmodified.
+- No contrast claim; no redesign; no new assets/deps; no key; no real email; no Cloudflare; no commit/push/deploy. typecheck+build.
+- Verification: source-level + production HTML inspection + browser DOM/currentSrc/srcset checks (no Lighthouse; not pixel; not claiming contrast resolved).

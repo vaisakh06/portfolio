@@ -1,5 +1,6 @@
 import type { Project } from "../../content/projects";
 import { getPrimaryProjectScreenshot } from "../../lib/projects";
+import { webpSrcSet } from "../../lib/imageSrcset";
 import { ImageDisclosure } from "./ImageDisclosure";
 
 interface ProjectMediaProps {
@@ -40,7 +41,7 @@ export function ProjectMedia({
         }`}
       >
         <picture>
-          <source type="image/webp" srcSet={screenshot.src.replace(/\.png$/i, ".webp").replace(/ /g, "%20")} />
+          <source type="image/webp" srcSet={webpSrcSet(screenshot.src)} sizes={isPortrait ? "(max-width: 1023px) 90vw, 480px" : "(max-width: 767px) 90vw, 640px"} />
           <img
             src={screenshot.src}
             alt={screenshot.alt}
