@@ -1,78 +1,146 @@
-# Vaisakh TG — Portfolio
+# Vaisakh — Developer Portfolio
 
-A premium, accessible editorial portfolio for **Vaisakh TG, software developer**. No live URL is claimed; deploy later on Cloudflare Pages (see below).
+**Building ideas into digital experiences.**
+
+[![Live website](https://img.shields.io/badge/Live-vaisakh--portfolio.pages.dev-D4F25A?labelColor=1B1915)](https://vaisakh-portfolio.pages.dev/)
+![React](https://img.shields.io/badge/React-19-61DAFB?labelColor=1B1915)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?labelColor=1B1915)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?labelColor=1B1915)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?labelColor=1B1915)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-D4F25A?labelColor=1B1915&color=D4F25A)
+
+- **Live website:** https://vaisakh-portfolio.pages.dev/
+- **Source:** https://github.com/vaisakh06/portfolio
+
+[![Vaisakh TG developer portfolio — typography-focused editorial homepage](docs/screenshot.png)](https://vaisakh-portfolio.pages.dev/)
+
 
 ## Overview
-Cream-editorial, rounded-frame React + TypeScript SPA. Homepage scroll story (7 scenes, sticky project chapters, scroll progress, scene colour transitions), Work index + case studies, About, Contact (Web3Forms), 404. Real WebP + original fallbacks. Sakuga VFX animations. No invented content.
 
-## Main features
-- **Homepage scroll-story** `/`; 3 pinned-sticky + full-bleed projects; `ScrollProgress`; per-scene backgrounds; hero portrait (no crop); reduced-motion.
-- **Work `/work`** + **`/work/:slug`** (`initial-d`,`travelease`,`ads-venture`) reusable `ProjectDetailPage`; AI-image disclosures; next/back; invalid→404.
-- **About `/about`**; `src/content/skills.ts`; Sakuga `sakuga-button` Get in touch.
-- **Contact `/contact`**; accessible form; **Web3Forms** (`src/lib/contact.ts`, `VITE_WEB3FORMS_ACCESS_KEY`); **`sakuga-button` submit + `sakuga-toast`**; honeypot; native fallback.
-- **Initial Sakuga loader** (`sakuga-progress`, genuine readiness, `sakuga:done`, 3s fail-open, reduced-motion, StrictMode, replays every full load).
-- **Global route transitions**; `Suspense` lazy; route focus; reduced-motion; `scrollRestoration`.
-- **SEO/branding** `PageMeta`, canonical/OG/Twitter, JSON-LD `Person`+`WebSite`, `sitemap`, `robots`, favicons, `og-image.png`, `VITE_SITE_URL`, postbuild injection.
-- **Performance** WebP + originals + `<picture>`, intrinsic dims, lazy, font preload, route splitting; **CLS ≤0.1** (measured).
-- **Accessibility** WCAG 2.2 AA-oriented; keyboard, visible focus, `aria`, `inert`, skip-link, reduced-motion, no-unwanted-outline; `prefers-reduced-motion`. *(Not claiming full compliance.)*
+A production-ready, accessibility-conscious, fully responsive personal portfolio for **Vaisakh TG, software developer**. Cream editorial, rounded-frame design; self-hosted type; scroll-driven scene storytelling; data-driven project case studies; Web3Forms contact; SEO; hosted on Cloudflare Pages. No invented content, metrics, qualifications, or licence.
+
+## Key features
+
+- **Typography-focused editorial design** (Big Shoulders Display / Bodoni Moda / Instrument Sans / JetBrains Mono; self-hosted, OFL).
+- **Responsive layouts** (320→1920+; no horizontal overflow; `srcset`/`sizes` responsive WebP + original fallbacks + intrinsic dims + lazy + no redesign).
+- **Scroll-driven scene transitions** (homepage scroll story; 7 scenes; scene colours; sticky/selective-pinned project chapters; scroll progress `HELLO/WORK/ABOUT/CONTACT`; reduced-motion).
+- **Sakuga animations** (official unmodified vendor: `sakuga-button`, `sakuga-progress`, `sakuga-toast`; initial loader; About CTA; Contact submit/toast; shared `SakugaFX`, single canvas, `defer`, reduced-motion, fallbacks).
+- **Data-driven project case studies** (`/work`, `/work/:slug`; `src/content/projects.ts`; no duplicated content; AI-image disclosures; honest limitations).
+- **Web3Forms contact integration** (accessible form; honeypot; `src/lib/contact.ts`; `VITE_WEB3FORMS_ACCESS_KEY`; no key in repo; no custom backend).
+- **Self-hosted fonts + responsive WebP** (OFL-licensed local WOFF2; originals retained).
+- **SEO metadata, structured data, sitemap, robots.txt** (`PageMeta`, JSON-LD `Person`+`WebSite`, `scripts/postbuild.mjs`, `VITE_SITE_URL`; safe without domain).
+- **Cloudflare Pages hosting + Web Analytics** (Cloudflare Pages; Cloudflare Web Analytics enabled at the Cloudflare level; no app analytics SDK / no tracking code added here).
+
+## Featured projects
+
+- **INITIAL-D** — `/work/initial-d` — race-track discovery & booking (full-stack PHP/MySQL; simulated payments; AI concept imagery; known limitations).
+- **TravelEase** — `/work/travelease` — Android travel planning & booking (Java/Android; separate server not included; AI concept imagery).
+- **Ads Venture** — `/work/ads-venture` — newspaper advertisement management (full-stack PHP/MySQL; academic prototype; known limitations; AI concept imagery).
+
+## Lighthouse (measured lab results, November 28, 2026)
+
+Production Lighthouse **lab** snapshot of https://vaisakh-portfolio.pages.dev — **not guaranteed real-user / field performance**; not WCAG-compliance proof:
+
+| Metric | Mobile | Desktop |
+|---|---|---|
+| Performance | 94 | 97 |
+| Accessibility | 96 | 96 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| LCP | 1.6 s | 0.5 s |
+| CLS | 0 | 0 |
 
 ## Technology stack
-React 19 · TypeScript · Vite 8 · React Router 7 · Tailwind CSS v4. **No CSS-in-JS; no extra UI lib.** Sakuga VFX (vendored, unmodified). Web3Forms (hosted; no custom backend). No analytics.
 
-## Architecture
-`src/pages` routes; `src/components/{layout,story,work,seo,ui}`; `src/content` (`projects`,`skills`); `src/lib` (`projects`,`contact`,`site`); `src/hooks`; `src/types`. `App.tsx` + `RootLayout` + `<RouteTransition>` + `<InitialLoader>`. `PageMeta`. `scripts/postbuild.mjs`. `public/` (incl. `vendor/sakuga`, `images`, `_headers`, `_redirects`). See `docs/architecture.md`, `docs/design.md`, `docs/requirements.md`.
+React 19 · React Router 7 · TypeScript · Vite 8 · Tailwind CSS v4 · Sakuga VFX (vendored) · Web3Forms · Cloudflare Pages. No CSS-in-JS; no analytics SDK; no extra UI libraries. Node.js 22+.
+
+## Project structure
+
+```
+.
+├─ index.html                 # static SEO/OG + Sakuga plain scripts + self-hosted fonts
+├─ public/
+│  ├─ fonts/                  # self-hosted WOFF2 + OFL licenses
+│  ├─ images/                 # originals + responsive WebP + social og-image.png
+│  ├─ vendor/sakuga/          # official unmodified Sakuga vendor JS
+│  ├─ favicon.*               # svg / ico + apple-touch-icon
+│  ├─ _headers  _redirects    # Cloudflare Pages (security + SPA + cache)
+│  └─ robots.txt
+├─ scripts/postbuild.mjs      # production postbuild SEO + sitemap + robots
+├─ src/
+│  ├─ pages/                  # routes
+│  ├─ components/{layout,story,work,seo,ui}
+│  ├─ content/                # projects.ts + skills.ts (single source of truth)
+│  ├─ lib/                    # projects, contact, site, imageSrcset
+│  ├─ hooks/  layouts/  styles/  types/
+│  └─ App.tsx  main.tsx
+├─ docs/                      # architecture / design / requirements
+└─ package.json
+```
 
 ## Local development
-Requires **Node.js 22 LTS** (`.nvmrc`; `engines >=22`; repo tested on Node 24). 
+
+Requires **Node.js 22+**.
+
 ```sh
 npm ci
 cp .env.example .env.local   # fill placeholders; .env.local is gitignored
-npm run dev
+npm run dev                  # Vite dev server
+npm run typecheck            # tsc --noEmit
+npm run build                # tsc && vite build && scripts/postbuild.mjs
+npm run preview              # preview production build
 ```
-**No credentials needed for visual/dev;** Contact sends only when configured + mocked in tests.
 
-## Environment variables (placeholders only; no real keys)
-Create `.env.local` (gitignored; **never commit**; not printed):
-```
-VITE_SITE_URL=                 # production origin, no trailing slash; omitted→safe
-VITE_WEB3FORMS_ACCESS_KEY=     # Web3Forms key; public in compiled frontend
-```
-`.env.example` has empty placeholders. **Vite exposes `VITE_*` in built JS → publicly visible, not a hard secret.**
+**No credentials are required for visual/dev work.** Contact sends only when configured; automated testing uses mocked responses (no real emails).
 
-## Production build
+## Environment variables (placeholders only — never commit real values)
+
+`.env.local` is gitignored; `.env.example` has empty placeholders; nothing is printed. **`VITE_*` are compiled into the frontend and publicly visible — not hard secrets.**
+
+```
+VITE_WEB3FORMS_ACCESS_KEY=   # Web3Forms key
+VITE_SITE_URL=               # production origin, no trailing slash (canonical/OG/sitemap); omitted safely if unset
+```
+
+## Production build & Cloudflare Pages
+
 ```sh
+npm ci
 npm run typecheck
-npm run build            # tsc && vite build && node scripts/postbuild.mjs
+npm run build      # output: dist/
 npm run preview
 ```
-Output `dist/`. Postbuild injects absolute canonical/OG/Twitter + structured data + `sitemap.xml` + `robots.txt` when `VITE_SITE_URL` valid; else omitted; never localhost/placeholder. `npm ci` + lockfile compatible.
 
-## Deployment — Cloudflare Pages (not deployed; no domain invented)
-- **Framework preset:** React / Vite. **Build command:** `npm run build`. **Output:** `dist`. **Production branch:** `main` (actual status pending). 
-- **Node:** `NODE_VERSION=22` (`.nvmrc`; Cloudflare Pages supported). 
-- **Env:** `VITE_SITE_URL=<production origin>`, `VITE_WEB3FORMS_ACCESS_KEY=<key>`. 
-- **SPA routing:** `public/_redirects` `/* /index.html 200`; **no `public/404.html`**; React renders 404 + `noindex`. **SPA soft-404 limitation** (server 200 + client noindex; not unique per-route previews). **Static homepage metadata + `PageMeta` JS; non-JS crawlers see homepage only; lightweight prerendering = future option.** 
-- **`public/_headers`:** `X-Content-Type-Options`,`X-Frame-Options`,`Referrer-Policy`,`Permissions-Policy` + caching; **no untested restrictive CSP** (would need testing vs Google Fonts, Web3Forms, Sakuga inline+canvas, JSON-LD, routing). 
-- Then run `VITE_SITE_URL=<origin> npm run build`. **No paid services.**
+Cloudflare Pages:
 
-## Accessibility & reduced motion
-Keyboard, focus order, visible `:focus-visible`, `aria`, `inert`, skip-link, `noindex` 404, contrast; `prefers-reduced-motion` disables loader animation, route transitions, pinning, scene fades, Sakuga `calm`, progress smoothing; progress stays. **Not claiming complete WCAG**; manual screen-reader/zoom recommended.
+- **Framework preset:** React / Vite · **Build:** `npm run build` · **Output:** `dist` · **Node:** `22` (`NODE_VERSION=22`) · **Production branch:** `main`
+- **Env vars:** `VITE_SITE_URL`, `VITE_WEB3FORMS_ACCESS_KEY`
+- **SPA routing:** `public/_redirects` (`/* /index.html 200`); **no `public/404.html`**; client 404 + `noindex`.
+- `public/_headers` security + caching; **no untested restrictive CSP.**
+- `VITE_SITE_URL=<origin> npm run build` then deploy `dist/`. **No paid services; no real test emails in CI.**
 
-## Sakuga VFX attribution
-Official **Sakuga VFX** unmodified vendor `public/vendor/sakuga/{button,progress,toast}.js` + `.agents/skills/sakuga-vfx`. (Per vendor/skill terms.) Used on About CTA + Contact + initial loader. No vendor edits.
+## Accessibility & motion
 
-## Web3Forms attribution
-Contact delivery via **[Web3Forms](https://web3forms.com)** hosted API (`api.web3forms.com`); requires `VITE_WEB3FORMS_ACCESS_KEY`; no custom backend. No paid services; **key never exposed in source/README**.
-
-## AI-generated project visuals
-All project showcase imagery (`public/images/projects/...`, WebP + originals) is **AI-generated concept art, NOT actual application screenshots**; disclosures shown (e.g. `ImageDisclosure`, captions). Portrait/original assets retained. No invented metrics/qualifications.
+Keyboard, visible focus, `aria`, `inert`, skip-link, `noindex` 404, contrast-oriented scene tokens; `prefers-reduced-motion` disables loader/transitions/pinning/scene fades/Sakuga + smoothing. **Not claiming complete WCAG compliance.**
 
 ## Known limitations
-- SPA soft-404 + non-JS crawler per-route uniqueness (see above); prerendering future. 
-- No complete WCAG claim; manual SR/zoom not verified here; CLS measured (≤0.1) but no field CWV/Lighthouse. 
-- Sakuga canvas effect colours partly vendor-hardcoded; reduced-motion reduces. WebP quality not pixel-reviewed. 
-- Contact real delivery needs `VITE_WEB3FORMS_ACCESS_KEY` + Cloudflare env; no real email in tests. 
-- `VITE_*` public. **No license assigned** (ask before adding). **No live URL.**
 
-## Repository hygiene
-`.gitignore` `.env*` + `!.env.example`, `node_modules`, `dist`, logs; `.env.local` not tracked; no secrets. **No commits/pushes performed in this phase.**
+SPA soft-404 (server 200 + client `noindex`); non-JS crawler per-route uniqueness (prerendering = future); no complete WCAG / field CWV guarantee; `VITE_*` public; Sakuga canvas colours partly vendor-hardcoded. **Google homepage indexing confirmed; sitemap processing pending. Not claiming all pages are indexed.**
+
+## Attribution
+
+- **Sakuga VFX** — official unmodified vendor + skill. 
+- **Web3Forms** — hosted contact delivery. 
+- Project imagery is **AI-generated concept art, not actual app screenshots** (disclosures shown). 
+- Fonts official **SIL OFL 1.1**. 
+
+## Author
+
+**Vaisakh TG** — Software Developer. 
+
+- GitHub: https://github.com/vaisakh06
+- LinkedIn: https://www.linkedin.com/in/vaisakhtg
+- Email: mailto:vaisakhtg30@gmail.com
+- Portfolio: https://vaisakh-portfolio.pages.dev/
+
+<!-- No software licence assigned. -->
